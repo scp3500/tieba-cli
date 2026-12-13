@@ -22,6 +22,20 @@ pip install .
 
 安装完成后即可直接使用 `tieba` 命令。
 
+如果安装时提示 `Scripts` 目录未在 `PATH` 中，无需手动改环境变量，直接用模块方式运行即可：
+
+```bash
+python -X utf8 -m tieba_finder --help
+```
+
+## 接入 AI Agent / QQ 机器人（含 DSH）
+
+仓库内置了现成的 Agent Skill 文件：**[`skills/tieba/SKILL.md`](skills/tieba/SKILL.md)**。
+
+1. 在机器人运行的同一个 Python 环境里安装本包（或用 `uv tool install git+https://github.com/scp3500/tieba-cli.git`）。
+2. 将 `skills/tieba/` 复制到你的 Agent / DSH 技能目录中。
+3. Skill 内已写明：优先调用 `tieba`，找不到命令时自动回落到 `python -X utf8 -m tieba_finder`，默认读取省 token 的文本输出，并约束了群聊防刷屏与 `scan`/`search` 兜底策略。
+
 ## 常用命令速查
 
 ### 1. 进吧本地翻页找东西（推荐：`scan`）
